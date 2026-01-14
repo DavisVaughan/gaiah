@@ -114,7 +114,7 @@ comboize_and_fortify <- function(mgen, miso, mhab,
         comboize(raster::stack(mgen), raster::stack(miso), mhab, gbl, ibl, hbl) %>%
           raster::as.data.frame(xy = TRUE, stringsAsFactors = FALSE) %>%
           stats::setNames(c("long", "lat", "prob"))  %>%
-          dplyr::tbl_df()
+          tibble::as_tibble()
       }) %>% dplyr::bind_rows(.id = "habitat_beta")
     }) %>% dplyr::bind_rows(.id = "isotope_beta")
   }) %>% dplyr::bind_rows(.id = "genetics_beta")
@@ -133,7 +133,7 @@ comboize_and_fortify <- function(mgen, miso, mhab,
          {
          raster::as.data.frame(x, xy = TRUE, stringsAsFactors = FALSE) %>%
            stats::setNames(c("long", "lat", "prob"))  %>%
-           dplyr::tbl_df()
+           tibble::as_tibble()
        })  %>%
     dplyr::bind_rows(.id = "beta_vals")
 

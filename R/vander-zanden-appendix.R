@@ -45,7 +45,7 @@ vza_rescale <- function(SBL, vza_rescale_reps = 1000) {
     matrix(ncol = 2, byrow = TRUE) %>%
     as.data.frame() %>%
     stats::setNames(c("intercepts", "slopes")) %>%
-    dplyr::tbl_df()
+    tibble::as_tibble()
 }
 
 
